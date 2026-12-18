@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 
 from anthropic.types import ToolParam
@@ -16,10 +16,10 @@ def get_data_from_file():
         return content
 
 
-# class Status(Enum):
-#     SUCCESS = "success"
-#     FAILED = "failed"
-#     TIMEOUT = "timeout"
+class Status(StrEnum):
+    SUCCESS = "success"
+    FAILED = "failed"
+    TIMEOUT = "timeout"
 
 
 def list_runs(status=None):
@@ -27,14 +27,12 @@ def list_runs(status=None):
     all_runs = data_from_file["runs"]
 
     if status:
-        # try:
-        #     status = Status(status)
-        # except ValueError:
-        #     valid = ", ".join(s.value for s in Status)
-        #     raise ValueError(f"Unknown status '{status}'. Use one of: {valid}")
+        try:
+            status = Status(status)
+        except ValueError:
+            valid = ", ".join(s.value for s in Status)
+            raise ValueError(f"Unknown status '{status}'. Use one of: {valid}")
         all_runs = [run for run in all_runs if run["status"] == status]
-
-    print(all_runs, status)
 
     return [
         {"id": run["id"], "task": run["task"], "status": run["status"]}
@@ -51,7 +49,7 @@ list_runs_schema = ToolParam(
             "properties": {
                 "status": {
                     "type": "string",
-                    "enum": ["success", "failed", "timeout"],
+                    "enum": [s.value for s in Status],
                     "description": "Only return runs with this status: 'success' (the run finished with an answer), 'failed' (the run stopped with an error) or 'timeout' (the run hit its time limit). Leave this out to list all runs.",
                 }
             },
@@ -69,7 +67,7 @@ def get_run(run_id):
     run_with_runid = next((run for run in all_runs if run["id"] == run_id), None)
 
     if run_with_runid is None:
-        raise ValueError("Run with provided run_id doesn't exists")
+        raise ValueError("list_runs: Run with provided run_id doesn't exists")
 
     prices = data_from_file["model_prices_per_million_tokens"][run_with_runid["model"]]
     return {**run_with_runid, "prices": prices}
@@ -94,8 +92,8 @@ get_run_schema = ToolParam(
 )
 
 
-def calculate(expr):
-    return simple_eval(expr)
+def calculate(expression):
+    return simple_eval(expression)
 
 
 calculate_schema = ToolParam(
@@ -153,3 +151,11 @@ get_current_datetime_schema = ToolParam(
         ],
     }
 )
+
+
+TOOLS = {
+    "list_runs": list_runs,
+    "get_run": get_run,
+    "calculate": calculate,
+    "get_current_datetime": get_current_datetime,
+}

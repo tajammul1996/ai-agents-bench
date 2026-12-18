@@ -59,3 +59,8 @@ ml = [
 [tool.uv]
 # Install every group by default, same as `pip install -r requirements.txt`
 default-groups = ["notebook", "data", "ml"]
+
+[tool.uv.workspace]
+members = [
+    "day-2/run-log-analyst",
+]

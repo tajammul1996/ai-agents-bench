@@ -6,21 +6,20 @@ import json
 from anthropic import Anthropic
 from anthropic.types import Message
 from dotenv import load_dotenv
+
 from tools import (
-    calculate,
+    TOOLS,
     calculate_schema,
-    get_current_datetime,
     get_current_datetime_schema,
-    get_run,
     get_run_schema,
-    list_runs,
     list_runs_schema,
 )
 
 load_dotenv()
 
 client = Anthropic()
-model = "claude-sonnet-5-5"
+model = "claude-haiku-5-5"
+MAX_TURNS = 15
 
 
 def add_user_message(messages, message):
@@ -74,14 +73,10 @@ def chat(messages, system=None, temperature=1.0, stop_sequences=[], tools=None):
 
 
 def run_tool(tool_name, tool_input):
-    if tool_name == "get_run":
-        return get_run(**tool_input)
-    elif tool_name == "list_runs":
-        return list_runs(**tool_input)
-    elif tool_name == "calculate":
-        return calculate(**tool_input)
-    elif tool_name == "get_current_datetime":
-        return get_current_datetime(**tool_input)
+    if tool_name not in TOOLS:
+        valid = ", ".join(TOOLS)
+        raise ValueError(f"Unknown tool '{tool_name}'. Use one of: {valid}")
+    return TOOLS[tool_name](**tool_input)
 
 
 def run_tools(message):
@@ -115,7 +110,7 @@ def run_tools(message):
 
 
 def run_conversation(messages):
-    while True:
+    for attempt in range(MAX_TURNS):
         response = chat(
             messages,
             tools=[
@@ -135,6 +130,8 @@ def run_conversation(messages):
         tool_results = run_tools(response)
         add_user_message(messages, tool_results)
 
+    else:
+        print(f"Gave up after {MAX_TURNS} attempts")
     return messages
 
 
@@ -145,7 +142,7 @@ def main():
     while True:
         try:
             question = input("You: ").strip()
-        except (KeyboardInterrupt, EOFError):  # Ctrl+C or Ctrl+D
+        except KeyboardInterrupt, EOFError:  # Ctrl+C or Ctrl+D
             print("\nBye!")
             break
 
