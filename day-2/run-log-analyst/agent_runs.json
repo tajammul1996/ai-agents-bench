@@ -1,0 +1,136 @@
+{
+  "project": "ai-agents-bench",
+  "generated_at": "2026-12-15T18:00:00+05:30",
+  "model_prices_per_million_tokens": {
+    "claude-haiku": { "input": 1.0, "output": 5.0 },
+    "claude-sonnet": { "input": 3.0, "output": 15.0 },
+    "claude-opus": { "input": 5.0, "output": 25.0 }
+  },
+  "runs": [
+    {
+      "id": "run_001",
+      "task": "Find the weather in Bengaluru and convert it to Fahrenheit",
+      "model": "claude-haiku",
+      "status": "success",
+      "started_at": "2026-12-15T09:12:04+05:30",
+      "duration_ms": 4210,
+      "tokens": { "input": 1840, "output": 312 },
+      "tags": ["weather", "math"],
+      "final_answer": "It's 24°C (75.2°F) in Bengaluru right now.",
+      "steps": [
+        { "step": 1, "tool": "web_search", "input": { "query": "Bengaluru weather now" }, "ok": true, "latency_ms": 1820 },
+        { "step": 2, "tool": "calculator", "input": { "expression": "24 * 9 / 5 + 32" }, "ok": true, "latency_ms": 12 }
+      ]
+    },
+    {
+      "id": "run_002",
+      "task": "Summarise the README of the user's repo",
+      "model": "claude-sonnet",
+      "status": "success",
+      "started_at": "2026-12-15T09:40:51+05:30",
+      "duration_ms": 6875,
+      "tokens": { "input": 5320, "output": 640 },
+      "tags": ["files", "summary"],
+      "final_answer": "The repo is a Next.js dashboard with auth, a Postgres backend and a charts page.",
+      "steps": [
+        { "step": 1, "tool": "list_files", "input": { "path": "." }, "ok": true, "latency_ms": 35 },
+        { "step": 2, "tool": "read_file", "input": { "path": "README.md" }, "ok": true, "latency_ms": 21 }
+      ]
+    },
+    {
+      "id": "run_003",
+      "task": "Book a meeting room for tomorrow at 3pm",
+      "model": "claude-haiku",
+      "status": "failed",
+      "started_at": "2026-12-15T10:05:17+05:30",
+      "duration_ms": 2950,
+      "tokens": { "input": 1210, "output": 188 },
+      "tags": ["calendar"],
+      "final_answer": null,
+      "error": "Tool 'book_room' is not available to this agent",
+      "steps": [
+        { "step": 1, "tool": "book_room", "input": { "date": "2026-12-16", "time": "15:00" }, "ok": false, "latency_ms": 4 }
+      ]
+    },
+    {
+      "id": "run_004",
+      "task": "Compare the prices of three USB-C cables and pick the cheapest one that supports 4K video",
+      "model": "claude-sonnet",
+      "status": "success",
+      "started_at": "2026-12-15T11:22:40+05:30",
+      "duration_ms": 15400,
+      "tokens": { "input": 12450, "output": 1120 },
+      "tags": ["shopping", "web", "comparison"],
+      "final_answer": "The UGREEN 10Gbps cable is the cheapest one that supports 4K video.",
+      "steps": [
+        { "step": 1, "tool": "web_search", "input": { "query": "USB-C cable 4K video 100W" }, "ok": true, "latency_ms": 2100 },
+        { "step": 2, "tool": "fetch_page", "input": { "url": "https://example.com/cable-a" }, "ok": true, "latency_ms": 1650 },
+        { "step": 3, "tool": "fetch_page", "input": { "url": "https://example.com/cable-b" }, "ok": false, "latency_ms": 8000 },
+        { "step": 4, "tool": "fetch_page", "input": { "url": "https://example.com/cable-c" }, "ok": true, "latency_ms": 1430 },
+        { "step": 5, "tool": "calculator", "input": { "expression": "min(899, 1299, 749)" }, "ok": true, "latency_ms": 9 }
+      ]
+    },
+    {
+      "id": "run_005",
+      "task": "Write unit tests for the formatDate helper",
+      "model": "claude-opus",
+      "status": "success",
+      "started_at": "2026-12-15T13:48:02+05:30",
+      "duration_ms": 22310,
+      "tokens": { "input": 18900, "output": 3400 },
+      "tags": ["code", "testing"],
+      "final_answer": "Added 8 tests for formatDate. All of them pass.",
+      "steps": [
+        { "step": 1, "tool": "read_file", "input": { "path": "src/utils/formatDate.ts" }, "ok": true, "latency_ms": 18 },
+        { "step": 2, "tool": "write_file", "input": { "path": "src/utils/formatDate.test.ts" }, "ok": true, "latency_ms": 25 },
+        { "step": 3, "tool": "run_command", "input": { "command": "npm test" }, "ok": false, "latency_ms": 5400 },
+        { "step": 4, "tool": "write_file", "input": { "path": "src/utils/formatDate.test.ts" }, "ok": true, "latency_ms": 22 },
+        { "step": 5, "tool": "run_command", "input": { "command": "npm test" }, "ok": true, "latency_ms": 5120 }
+      ]
+    },
+    {
+      "id": "run_006",
+      "task": "What is 15% of 2,480?",
+      "model": "claude-haiku",
+      "status": "success",
+      "started_at": "2026-12-15T14:30:55+05:30",
+      "duration_ms": 1320,
+      "tokens": { "input": 620, "output": 64 },
+      "tags": ["math"],
+      "final_answer": "15% of 2,480 is 372.",
+      "steps": [
+        { "step": 1, "tool": "calculator", "input": { "expression": "2480 * 0.15" }, "ok": true, "latency_ms": 8 }
+      ]
+    },
+    {
+      "id": "run_007",
+      "task": "Triage the five newest GitHub issues",
+      "model": "claude-sonnet",
+      "status": "timeout",
+      "started_at": "2026-12-15T15:10:33+05:30",
+      "duration_ms": 60000,
+      "tokens": { "input": 24100, "output": 2050 },
+      "tags": ["github", "triage"],
+      "final_answer": null,
+      "error": "Run stopped after hitting the 60 second limit",
+      "steps": [
+        { "step": 1, "tool": "github_list_issues", "input": { "limit": 5 }, "ok": true, "latency_ms": 940 },
+        { "step": 2, "tool": "github_get_issue", "input": { "number": 412 }, "ok": true, "latency_ms": 610 },
+        { "step": 3, "tool": "github_get_issue", "input": { "number": 411 }, "ok": true, "latency_ms": 580 },
+        { "step": 4, "tool": "search_code", "input": { "query": "useAuth refresh token" }, "ok": true, "latency_ms": 30200 }
+      ]
+    },
+    {
+      "id": "run_008",
+      "task": "Explain what this Python decorator does, for a JS developer",
+      "model": "claude-sonnet",
+      "status": "success",
+      "started_at": "2026-12-15T16:45:12+05:30",
+      "duration_ms": 3880,
+      "tokens": { "input": 950, "output": 720 },
+      "tags": ["learning", "python"],
+      "final_answer": "A decorator is a function that wraps another function, like a higher-order function in JS.",
+      "steps": []
+    }
+  ]
+}
