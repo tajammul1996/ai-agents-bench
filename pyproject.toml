@@ -1,66 +1,21 @@
-[project]
-name = "ai-agents-bench"
-version = "0.1.0"
-description = "AI agents learning project"
-readme = "README.md"
-requires-python = ">=3.10"
-
-# Core: agent + LLM tools, web framework + API
-dependencies = [
-    # === Agent + LLM Tools ===
-    "aisuite==0.1.11",
-    "anthropic",
-    "docstring-parser",
-    "markdown",
-    "mistralai",
-    "openai",
-    "qrcode",
-    "tavily-python>=0.7.12",
-    "textstat",
-    "vertexai",
-    # === Web Framework + API ===
-    "fastapi",
-    "pydantic[email]",
-    "python-dotenv",
-    "python-multipart",
-    "requests",
-    "sqlalchemy",
-    "uvicorn",
-    "simpleeval>=1.0.8",
-]
-
-[dependency-groups]
-# === Notebook Experience ===
-notebook = [
-    "ipywidgets",
-    "jupyter-server",
-    "nbclassic",
-    "notebook",
-]
-
-# === Data Analysis / Display (Optional Enhancements) ===
-data = [
-    "duckdb",
-    "matplotlib",
-    "pandas",
-    "seaborn",
-    "tabulate",
-    "tinydb",
-]
-
-# === Machine Learning / NLP (Optional Enhancements) ===
-ml = [
-    "jinja2",
-    "psycopg2-binary",
-    "scikit-learn",
-    "wikipedia",
-]
-
-[tool.uv]
-# Install every group by default, same as `pip install -r requirements.txt`
-default-groups = ["notebook", "data", "ml"]
+# Workspace root: holds no app code. Each project under week-*/ declares its own
+# dependencies; `uv sync --all-packages` installs everything into one shared .venv.
 
 [tool.uv.workspace]
 members = [
-    "day-2/run-log-analyst",
+    "week-1/day-2-tool-use/run-log-analyst",
+    "week-1/day-4-mcp/cli_project",
 ]
+
+[dependency-groups]
+# For the lesson notebooks in week-*/*/notebooks/
+notebook = [
+    "anthropic",
+    "python-dotenv",
+    "ipykernel",
+    "notebook",
+    "nbstripout",
+]
+
+[tool.uv]
+default-groups = ["notebook"]

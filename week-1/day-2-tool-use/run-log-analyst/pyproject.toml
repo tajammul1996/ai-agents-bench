@@ -1,16 +1,16 @@
 [project]
 name = "run-log-analyst"
 version = "0.1.0"
-description = "Add your description here"
+description = "CLI agent that answers questions about agent run logs using a raw tool-use loop"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "anthropic>=2.21.0",
-    "load-dotenv>=0.1.0",
+    "python-dotenv>=1.1.0",
     "simpleeval>=1.0.8",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.2.0",
+    "pytest>=8",
 ]
