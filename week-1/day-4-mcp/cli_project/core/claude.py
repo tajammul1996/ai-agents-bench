@@ -10,18 +10,14 @@ class Claude:
     def add_user_message(self, messages: list, message):
         user_message = {
             "role": "user",
-            "content": message.content
-            if isinstance(message, Message)
-            else message,
+            "content": message.content if isinstance(message, Message) else message,
         }
         messages.append(user_message)
 
     def add_assistant_message(self, messages: list, message):
         assistant_message = {
             "role": "assistant",
-            "content": message.content
-            if isinstance(message, Message)
-            else message,
+            "content": message.content if isinstance(message, Message) else message,
         }
         messages.append(assistant_message)
 
@@ -34,7 +30,7 @@ class Claude:
         self,
         messages,
         system=None,
-        temperature=1.0,
+        # temperature=1.0,
         stop_sequences=[],
         tools=None,
         thinking=False,
@@ -44,7 +40,7 @@ class Claude:
             "model": self.model,
             "max_tokens": 8000,
             "messages": messages,
-            "temperature": temperature,
+            # "temperature": temperature,
             "stop_sequences": stop_sequences,
         }
 

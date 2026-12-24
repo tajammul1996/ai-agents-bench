@@ -4,10 +4,9 @@ import sys
 from contextlib import AsyncExitStack
 from typing import Any, Optional
 
-from pydantic import AnyUrl
-
 from mcp import ClientSession, StdioServerParameters, types
 from mcp.client.stdio import stdio_client
+from pydantic import AnyUrl
 
 
 class MCPClient:

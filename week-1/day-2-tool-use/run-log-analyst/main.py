@@ -6,7 +6,6 @@ import json
 from anthropic import Anthropic
 from anthropic.types import Message
 from dotenv import load_dotenv
-
 from tools import (
     TOOLS,
     calculate_schema,
